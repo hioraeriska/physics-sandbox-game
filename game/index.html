@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wreckworks — Build. Drive. Demolish.</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <span class="logo">🧱</span>
+      <div>
+        <h1>WRECKWORKS</h1>
+        <p>Build it up. Knock it down. A physics sandbox.</p>
+      </div>
+    </div>
+    <div class="hud">
+      <div class="stat"><span class="label">SCORE</span><span id="score">0</span></div>
+      <div class="stat"><span class="label">PARTS</span><span id="parts">0</span></div>
+      <div class="stat"><span class="label">BROKEN</span><span id="broken">0</span></div>
+      <div class="stat"><span class="label">TIME</span><span id="clock">0:00</span></div>
+    </div>
+    <div class="challenges" id="challenges"></div>
+  </header>
+
+  <div id="stage">
+    <canvas id="game" width="1280" height="720"></canvas>
+    <div id="toast"></div>
+    <div id="banner" class="hidden">
+      <div id="banner-title"></div>
+      <div id="banner-sub"></div>
+      <button id="banner-btn">Keep building</button>
+    </div>
+  </div>
+
+  <footer id="toolbar">
+    <div class="tool-group" id="tools"></div>
+    <div class="tool-group actions">
+      <button class="action" id="btn-play" title="Pause / resume the simulation (Space)">⏸ Pause</button>
+      <button class="action" id="btn-scene" title="Load a new preset scene">🎲 New scene</button>
+      <button class="action" id="btn-gravity" title="Flip gravity">🌙 Moon gravity</button>
+      <button class="action" id="btn-clear" title="Clear everything you built">🧹 Clear</button>
+      <button class="action" id="btn-sound" title="Toggle sound">🔊 Sound on</button>
+    </div>
+    <div class="hint" id="hint">Drag on the canvas to place parts. Grab any part to drag it. A / D or ← → drive the cart.</div>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

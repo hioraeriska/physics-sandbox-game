@@ -1,0 +1,91 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  background: #1b2340;
+  color: #f4f1e8;
+  overflow: hidden;
+}
+#app { display: flex; flex-direction: column; height: 100vh; }
+
+#topbar {
+  display: flex; align-items: center; gap: 18px;
+  padding: 8px 16px;
+  background: linear-gradient(180deg, #2b3a6e, #22305c);
+  border-bottom: 3px solid #f2b705;
+  flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.logo { font-size: 34px; filter: drop-shadow(0 2px 0 rgba(0,0,0,.4)); }
+.brand h1 {
+  font-size: 26px; letter-spacing: 2px; color: #ffd23e;
+  text-shadow: 0 2px 0 #7a4d00, 0 3px 6px rgba(0,0,0,.5);
+}
+.brand p { font-size: 12px; color: #cdd6f4; }
+.hud { display: flex; gap: 10px; margin-left: auto; }
+.stat {
+  background: #141b33; border: 2px solid #46548f; border-radius: 10px;
+  padding: 4px 12px; text-align: center; min-width: 76px;
+}
+.stat .label { display: block; font-size: 10px; letter-spacing: 2px; color: #9fb0e8; }
+.stat span:last-child { font-size: 20px; font-weight: bold; color: #fff; }
+.challenges { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip {
+  background: #141b33; border: 2px solid #46548f; border-radius: 20px;
+  padding: 5px 12px; font-size: 12px; cursor: pointer; color: #dbe4ff;
+}
+.chip:hover { border-color: #ffd23e; }
+.chip.done { border-color: #37d67a; color: #37d67a; text-decoration: line-through; }
+.chip.active { border-color: #ffd23e; background: #3a2f10; color: #ffd23e; }
+
+#stage { position: relative; flex: 1; min-height: 0; background: #22305c; display: flex; align-items: center; justify-content: center; }
+#game { display: block; cursor: crosshair; touch-action: none; background: #87b7e8; }
+#toast {
+  position: absolute; left: 50%; top: 14px; transform: translateX(-50%);
+  background: rgba(20,27,51,.92); color: #ffe27a; border: 2px solid #ffd23e;
+  border-radius: 12px; padding: 8px 18px; font-size: 15px; font-weight: bold;
+  opacity: 0; transition: opacity .25s; pointer-events: none; white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(0,0,0,.4);
+}
+#toast.show { opacity: 1; }
+#banner {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  background: rgba(20,27,51,.95); border: 3px solid #ffd23e; border-radius: 18px;
+  padding: 26px 40px; text-align: center; box-shadow: 0 12px 40px rgba(0,0,0,.6);
+  z-index: 5;
+}
+#banner.hidden { display: none; }
+#banner-title { font-size: 34px; color: #ffd23e; font-weight: bold; letter-spacing: 1px; }
+#banner-sub { font-size: 15px; color: #dbe4ff; margin: 8px 0 16px; }
+#banner button {
+  background: #ffd23e; color: #3a2a00; border: none; border-radius: 10px;
+  padding: 10px 22px; font-size: 16px; font-weight: bold; cursor: pointer;
+}
+#banner button:hover { background: #ffe27a; }
+
+#toolbar {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  padding: 10px 16px; background: linear-gradient(180deg, #2b3a6e, #1f2a52);
+  border-top: 3px solid #f2b705;
+}
+.tool-group { display: flex; gap: 8px; flex-wrap: wrap; }
+.tool {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  min-width: 74px; padding: 7px 6px 5px; cursor: pointer;
+  background: #39477f; color: #eaf0ff; border: 2px solid #5a6aa8; border-radius: 12px;
+  font-family: inherit;
+}
+.tool .icon { font-size: 22px; line-height: 1; }
+.tool .name { font-size: 11px; font-weight: bold; }
+.tool .key { font-size: 10px; color: #aab8e8; }
+.tool:hover { border-color: #ffd23e; }
+.tool.selected { background: #ffd23e; color: #3a2a00; border-color: #ffe27a; }
+.tool.selected .key { color: #7a5b00; }
+.action {
+  padding: 9px 12px; cursor: pointer; font-family: inherit; font-size: 13px; font-weight: bold;
+  background: #141b33; color: #eaf0ff; border: 2px solid #5a6aa8; border-radius: 12px;
+}
+.action:hover { border-color: #ffd23e; }
+.action.on { background: #37d67a; color: #062b16; border-color: #7bf0a8; }
+.hint { font-size: 12px; color: #aab8e8; margin-left: auto; max-width: 340px; }
+@media (max-width: 900px) { .hint { display: none; } .brand p { display: none; } }
